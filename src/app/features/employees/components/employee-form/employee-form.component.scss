@@ -1,0 +1,95 @@
+h2 {
+	margin: 0 0 8px;
+	color: #2a5c8a;
+}
+
+.form {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	background: var(--card-bg);
+	border: 1px solid var(--border-soft);
+	border-radius: 14px;
+	box-shadow: var(--card-shadow);
+	padding: 14px;
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 12px;
+}
+
+.grid .col-span-2 {
+	grid-column: span 2;
+}
+
+label {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	color: #2f5f8f;
+	font-weight: 700;
+}
+
+input,
+textarea {
+	border: 1px solid var(--border-soft);
+	border-radius: 10px;
+	padding: 9px 10px;
+	background: #fff;
+	color: var(--text-main);
+}
+
+fieldset.files {
+	border: 1px dashed #cddceb;
+	border-radius: 12px;
+	padding: 10px;
+	background: #f7fcff;
+}
+
+legend {
+	padding: 0 6px;
+	color: #2c648f;
+	font-weight: 700;
+}
+
+.actions {
+	display: flex;
+	gap: 8px;
+}
+
+button {
+	padding: 8px 13px;
+	border: none;
+	border-radius: 10px;
+	background: var(--pastel-mint);
+	color: #225a47;
+	font-weight: 800;
+	cursor: pointer;
+}
+
+button[disabled] {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+button.secondary {
+	background: var(--pastel-blue);
+	color: #2b5a88;
+}
+
+img {
+	border-radius: 8px;
+	border: 2px solid #dde9f6;
+}
+
+@media (max-width: 800px) {
+	.grid {
+		grid-template-columns: 1fr;
+	}
+
+	.grid .col-span-2 {
+		grid-column: span 1;
+	}
+}

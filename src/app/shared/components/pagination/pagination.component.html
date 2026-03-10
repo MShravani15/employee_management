@@ -1,0 +1,7 @@
+<div class="pagination" *ngIf="pages.length > 1">
+  <button (click)="prev()" [disabled]="pageIndex === 0">Previous</button>
+  <ng-container *ngFor="let p of pages">
+    <button (click)="goTo(p)" [class.active]="p === pageIndex">{{ p + 1 }}</button>
+  </ng-container>
+  <button (click)="next()" [disabled]="pageIndex === pages.length - 1">Next</button>
+</div>

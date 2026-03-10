@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Nunito+Sans:wght@400;600;700;800&display=swap');
+
+:root {
+	--bg-main: #f4f8fb;
+	--bg-soft: #edf5fb;
+	--text-main: #1f344d;
+	--text-muted: #5f748b;
+	--border-soft: #d5e1ec;
+
+	--pastel-mint: #d8f1e6;
+	--pastel-blue: #d9ebfb;
+	--pastel-blue-strong: #bfdcf6;
+	--pastel-green: #cbead9;
+
+	--card-bg: #ffffff;
+	--card-shadow: 0 8px 20px rgba(31, 52, 77, 0.08);
+
+	--accent: #3574b8;
+	--accent-strong: #2c619a;
+	--danger: #c95f5f;
+	--danger-strong: #ab4b4b;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	min-height: 100%;
+}
+
+body {
+	font-family: 'Nunito Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	color: var(--text-main);
+	background: linear-gradient(180deg, var(--bg-soft) 0%, var(--bg-main) 70%);
+}
+
+h1,
+h2,
+h3,
+h4 {
+	font-family: 'DM Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	letter-spacing: 0.2px;
+}
+
+button,
+input,
+textarea,
+select {
+	font: inherit;
+}
+
+.error {
+	margin: 10px 0;
+	padding: 10px 12px;
+	border-radius: 10px;
+	border: 1px solid #efcfcf;
+	color: #8b3e3e;
+	background: #fff7f7;
+}

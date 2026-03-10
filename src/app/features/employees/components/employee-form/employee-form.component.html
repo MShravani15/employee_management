@@ -1,0 +1,71 @@
+<h2 *ngIf="!isEdit">Add Employee</h2>
+<h2 *ngIf="isEdit">Edit Employee</h2>
+
+<div *ngIf="error" class="error">{{ error }}</div>
+
+<form [formGroup]="form" (ngSubmit)="submit()" class="form">
+  <div class="grid">
+    <label>Employee ID (optional if backend generates)
+      <input formControlName="id" placeholder="E.g. EMP-1001">
+    </label>
+
+    <label>Full Name *
+      <input formControlName="name" required>
+    </label>
+
+    <label>Department *
+      <input formControlName="department" required>
+    </label>
+
+    <label>Role / Profession *
+      <input formControlName="role" required>
+    </label>
+
+    <label>Salary *
+      <input type="number" formControlName="salary" required>
+    </label>
+
+    <label>Email *
+      <input formControlName="email" required type="email">
+    </label>
+
+    <label>Phone *
+      <input formControlName="phone" required>
+    </label>
+
+    <label class="col-span-2">Address *
+      <textarea formControlName="address" rows="3" required></textarea>
+    </label>
+  </div>
+
+  <fieldset class="files">
+    <legend>Optional uploads</legend>
+    <label>Profile Photo
+      <input type="file" accept="image/*" (change)="onPhotoChange($event)">
+    </label>
+    <label>Resume (PDF)
+      <input type="file" accept="application/pdf" (change)="onResumeChange($event)">
+    </label>
+    <label>Certificates (multiple)
+      <input type="file" multiple (change)="onCertificatesChange($event)">
+    </label>
+
+    <div *ngIf="employee?.photoUrl">
+      Current Photo: <img [src]="employee?.photoUrl" width="48" height="48">
+    </div>
+    <div *ngIf="employee?.resumeUrl">
+      Current Resume: <a [href]="employee?.resumeUrl" target="_blank">Open</a>
+    </div>
+    <div *ngIf="employee?.certificateUrls?.length">
+      Certificates:
+      <ul>
+        <li *ngFor="let c of (employee?.certificateUrls ?? [])"><a [href]="c" target="_blank">{{ c }}</a></li>
+      </ul>
+    </div>
+  </fieldset>
+
+  <div class="actions">
+    <button type="submit" [disabled]="saving">{{ isEdit ? 'Save Changes' : 'Create Employee' }}</button>
+    <button type="button" class="secondary" (click)="cancel()">Cancel</button>
+  </div>
+</form>

@@ -1,0 +1,65 @@
+h2 {
+  margin: 0 0 12px;
+  color: #2a5c8a;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  background: var(--card-bg);
+}
+
+.table th,
+.table td {
+  border-bottom: 1px solid #e5edf5;
+  padding: 10px;
+  vertical-align: middle;
+}
+
+.table thead th {
+  background: #edf4fb;
+  color: #2f5f8f;
+  text-align: left;
+}
+
+.table tbody tr:hover {
+  background: #f4f9fd;
+}
+
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 7px 10px;
+  margin-right: 6px;
+  background: var(--pastel-blue);
+  color: #2b5a88;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button.secondary {
+  background: var(--pastel-green);
+  color: #225a47;
+}
+
+.muted {
+  color: var(--text-muted);
+  text-align: center;
+}
+
+@media (max-width: 800px) {
+  .table {
+    display: block;
+    overflow-x: auto;
+  }
+}

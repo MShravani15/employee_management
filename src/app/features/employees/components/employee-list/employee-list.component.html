@@ -1,0 +1,59 @@
+<section class="header-row">
+  <h2>Employees</h2>
+  <button class="primary" (click)="addEmployee()">+ Add Employee</button>
+</section>
+
+<section class="filters">
+  <input type="text" placeholder="Search by name" [formControl]="filters.controls.search">
+  <input type="text" placeholder="Department" [formControl]="filters.controls.department">
+  <input type="text" placeholder="Employee ID" [formControl]="filters.controls.employeeId">
+  <input type="number" placeholder="Min Salary" [formControl]="filters.controls.minSalary">
+  <input type="number" placeholder="Max Salary" [formControl]="filters.controls.maxSalary">
+</section>
+
+<div *ngIf="loading">Loading...</div>
+<div *ngIf="error" class="error">{{ error }}</div>
+
+<table class="table" *ngIf="!loading">
+  <thead>
+    <tr>
+      <th>Photo</th>
+      <th>Employee ID</th>
+      <th>Name</th>
+      <th>Department</th>
+      <th>Role/Profession</th>
+      <th>Salary</th>
+      <th>Email</th>
+      <th>Phone</th>
+      <th>Address</th>
+      <th style="width:160px">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let e of pageItems">
+      <td><img [src]="photoUrl(e)" alt="photo" width="36" height="36"></td>
+      <td>{{ e.id }}</td>
+      <td>{{ e.name }}</td>
+      <td>{{ e.department }}</td>
+      <td>{{ e.role }}</td>
+      <td>₹{{ e.salary | number:'1.0-0' }}</td>
+      <td>{{ e.email }}</td>
+      <td>{{ e.phone }}</td>
+      <td>{{ e.address }}</td>
+      <td>
+        <button (click)="editEmployee(e.id)">View/Edit</button>
+        <button class="danger" (click)="deleteEmployee(e.id)">Delete</button>
+      </td>
+    </tr>
+    <tr *ngIf="pageItems.length === 0">
+      <td colspan="10" class="muted">No employees found.</td>
+    </tr>
+  </tbody>
+</table>
+
+<app-pagination
+  [totalItems]="filtered.length"
+  [pageSize]="pageSize"
+  [pageIndex]="pageIndex"
+  (pageChange)="onPageChange($event)">
+</app-pagination>

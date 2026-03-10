@@ -1,0 +1,36 @@
+<h2>Attendance (Today)</h2>
+
+<div *ngIf="loading">Loading...</div>
+<div *ngIf="error" class="error">{{ error }}</div>
+
+<table class="table" *ngIf="!loading">
+  <thead>
+    <tr>
+      <th>Employee ID</th>
+      <th>Name</th>
+      <th>Department</th>
+      <th>Check-In</th>
+      <th>Check-Out</th>
+      <th>Duration</th>
+      <th style="width:260px">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let r of rows">
+      <td>{{ r.employee.id }}</td>
+      <td>{{ r.employee.name }}</td>
+      <td>{{ r.employee.department }}</td>
+      <td>{{ r.status?.checkIn ? (r.status?.checkIn | date:'shortTime') : '-' }}</td>
+      <td>{{ r.status?.checkOut ? (r.status?.checkOut | date:'shortTime') : '-' }}</td>
+      <td>{{ duration(r) }}</td>
+      <td>
+        <button (click)="checkIn(r)" [disabled]="!canCheckIn(r)">Check-In</button>
+        <button (click)="checkOut(r)" [disabled]="!canCheckOut(r)">Check-Out</button>
+        <button class="secondary" (click)="viewCalendar(r)">View Attendance</button>
+      </td>
+    </tr>
+    <tr *ngIf="rows.length === 0">
+      <td colspan="7" class="muted">No employees.</td>
+    </tr>
+  </tbody>
+</table>

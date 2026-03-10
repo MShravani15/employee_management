@@ -1,0 +1,32 @@
+<h2>Attendance Calendar</h2>
+
+<div class="toolbar">
+  <button (click)="prevMonth()">&larr; Prev</button>
+  <div class="title">{{ title() }}</div>
+  <button (click)="nextMonth()">Next &rarr;</button>
+</div>
+
+<div *ngIf="loading">Loading...</div>
+<div *ngIf="error" class="error">{{ error }}</div>
+
+<div class="calendar">
+  <div class="dow">Sun</div>
+  <div class="dow">Mon</div>
+  <div class="dow">Tue</div>
+  <div class="dow">Wed</div>
+  <div class="dow">Thu</div>
+  <div class="dow">Fri</div>
+  <div class="dow">Sat</div>
+
+  <ng-container *ngFor="let d of days">
+    <div class="cell" [class.empty]="!d" [class.present]="isPresent(d)">
+     
+      
+<div class="day" *ngIf="d">{{ dayNumber(d) }}</div>
+<div class="badge" *ngIf="isPresent(d)">Present</div>
+
+      <div class="badge" *ngIf="isPresent(d)">Present</div>
+      <div class="badge muted" *ngIf="d && !isPresent(d)">—</div>
+    </div>
+  </ng-container>
+</div>
